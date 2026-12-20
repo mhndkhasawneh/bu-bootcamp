@@ -1,0 +1,4 @@
+{
+    "java.project.sourcePaths": ["module2", "module3"],
+    "java.project.referencedLibraries": ["lib/**/*.jar"]
+}
