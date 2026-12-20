@@ -1,6 +1,7 @@
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -44,5 +45,18 @@ public class ContactTest {
         String text = contact.toString();
         assertTrue(text.contains(contact.getName()));
         assertTrue(text.contains(contact.getPhone()));
+    }
+
+    // ---- Additional test (Step 7) ----
+    // Two Contact objects with the same name are separate objects:
+    // creating the second must not overwrite the first one's phone.
+    @Test
+    void constructor_sameNameDifferentPhones_contactsAreIndependent() {
+        Contact work = new Contact("Ada Lovelace", "+1 617 555 0199");
+
+        assertNotSame(contact, work);
+        assertEquals(contact.getName(), work.getName());
+        assertEquals("+1 617 555 0101", contact.getPhone());
+        assertEquals("+1 617 555 0199", work.getPhone());
     }
 }

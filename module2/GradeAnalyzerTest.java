@@ -48,4 +48,12 @@ public class GradeAnalyzerTest {
         ArrayList<Integer> scores = scoresOf(90, 85);
         assertEquals(87.5, GradeAnalyzer.calculateAverage(scores), DELTA);
     }
+
+    // ---- Additional test (Step 7) ----
+    @Test
+    void calculateAverage_tenScores_returnsExactAverage() {
+        // 95 + 88 + 72 + 64 + 100 + 59 + 83 + 91 + 77 + 18 = 747, 747 / 10 = 74.7
+        ArrayList<Integer> scores = scoresOf(95, 88, 72, 64, 100, 59, 83, 91, 77, 18);
+        assertEquals(74.7, GradeAnalyzer.calculateAverage(scores), DELTA);
+    }
 }
