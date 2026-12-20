@@ -1,0 +1,8 @@
+# Compiled Java classes
+*.class
+
+# Program output
+report.txt
+
+# macOS
+.DS_Store
